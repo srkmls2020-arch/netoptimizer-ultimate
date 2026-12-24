@@ -4,4 +4,6 @@ packages:
 
 onlyBuiltDependencies:
   - esbuild
+  - electron
+
 

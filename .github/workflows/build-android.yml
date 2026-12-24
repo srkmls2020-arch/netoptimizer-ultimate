@@ -28,12 +28,15 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Install Android SDK components
+        run: |
+          SDK_MANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDK_MANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Install dependencies & build UI
         run: |
-          pnpm install
+          pnpm install --dangerously-allow-all-builds
           pnpm --filter @netoptimizer/core build
           pnpm --filter @netoptimizer/ui build
 

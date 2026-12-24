@@ -1,0 +1,45 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build core, UI and Electron desktop
+        run: |
+          pnpm --filter @netoptimizer/core build
+          pnpm --filter @netoptimizer/ui build
+          pnpm --filter @netoptimizer/desktop build
+
+      - name: Package Windows EXE (NSIS & Portable)
+        run: pnpm --filter @netoptimizer/desktop dist:win
+
+      - name: Upload Windows Installer Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetOptimizer-Ultimate-Windows-EXE
+          path: |
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.blockmap

@@ -1,0 +1,22 @@
+{
+  "name": "netoptimizer-ultimate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multiplatform network diagnostics, latency analysis, and reversible optimization suite for Android and Windows 10/11.",
+  "packageManager": "pnpm@12.22.0",
+  "scripts": {
+    "build:core": "pnpm --filter @netoptimizer/core build",
+    "build:server": "pnpm --filter @netoptimizer/server build",
+    "build:ui": "pnpm --filter @netoptimizer/ui build",
+    "build:desktop": "pnpm --filter @netoptimizer/desktop build",
+    "build": "pnpm build:core && pnpm build:server && pnpm build:ui",
+    "test:core": "pnpm --filter @netoptimizer/core test",
+    "test": "pnpm test:core",
+    "start:server": "pnpm --filter @netoptimizer/server start",
+    "dev:ui": "pnpm --filter @netoptimizer/ui dev",
+    "diagnose": "pnpm --filter @netoptimizer/server diagnose"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
